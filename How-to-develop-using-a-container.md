@@ -29,8 +29,7 @@ docker exec -it FastProtein /bin/bash
 root@<containerid>:/FastProtein# ./web/debug.sh
  ```
 
-
-#For both java and web modules 
+##For both java and web modules 
 ```bash
 docker run -d -it --name FastProtein -p 5000:5000 -v <full path of FastProtein>:/FastProtein bioinfoufsc/fastprotei:latest
 ```
