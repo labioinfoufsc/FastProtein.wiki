@@ -2,30 +2,30 @@ For web development, it is ideal for the project to be running inside the contai
 
 To achieve this, you can do the following:
 
-## **Clone the Project**
+**Clone the Project**
 ```bash
 git clone https://github.com/bioinformatics-ufsc/FastProtein.git
  ```
 
-## **For Use with InterProScan (50GB)**
+**For Use with InterProScan (50GB)**
 
  ```bash
 docker run -d -it --name FastProtein -p 5000:5000 -v <full path of FastProtein>/web:/FastProtein/web bioinfoufsc/fastprotein-interpro:latest
  ```
 
-## **For Use WITHOUT InterProScan (2.5GB)**
+**For Use WITHOUT InterProScan (2.5GB)**
 
  ```bash
 docker run -d -it --name FastProtein -p 5000:5000 -v <full path of FastProtein>/web:/FastProtein/web bioinfoufsc/fastprotei:latest
 ```
 
-## **Access the Docker Container**
+**Access the Docker Container**
 
- ```bash
+```bash
 docker exec -it FastProtein /bin/bash
 ```
 
-## **Once Inside the Docker Container, Execute**
+**Once Inside the Docker Container, Execute**
  ```bash
 root@<containerid>:/FastProtein# ./web/debug.sh
  ```
