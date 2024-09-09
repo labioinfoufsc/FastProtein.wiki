@@ -7,18 +7,20 @@ To achieve this, you can do the following:
 git clone https://github.com/bioinformatics-ufsc/FastProtein.git
  ```
 
-**For Use with InterProScan (50GB)**
-
+**For Use WITH InterProScan Version (50GB)**
  ```bash
-docker run -d -it --name FastProtein -p 5000:5000 -v <full path of FastProtein>/web:/FastProtein/web bioinfoufsc/fastprotein-interpro:latest
+docker pull bioinfoufsc/fastprotein-interpro:latest
  ```
 
 **For Use WITHOUT InterProScan (2.5GB)**
+ ```bash
+docker pull bioinfoufsc/fastprotein:latest
+ ```
 
-##For web module
+## For web module
 *If you want to modify only the web module:*
 ```bash
-docker run -d -it --name FastProtein -p 5000:5000 -v <full path of FastProtein>/web:/FastProtein/web bioinfoufsc/fastprotei:latest
+docker run -d -it --name FastProtein -p 5000:5000 -v <path_of_FastProtein_git>/web:/FastProtein/web bioinfoufsc/fastprotei:latest
 ```
 **Access the Docker Container**
 ```bash
@@ -29,9 +31,10 @@ docker exec -it FastProtein /bin/bash
 root@<containerid>:/FastProtein# ./web/debug.sh
  ```
 
-##For both java and web modules 
+## For both java and web modules
+*Note you don´t mount volume in /FastProtein/web*
 ```bash
-docker run -d -it --name FastProtein -p 5000:5000 -v <full path of FastProtein>:/FastProtein bioinfoufsc/fastprotei:latest
+docker run -d -it --name FastProtein -p 5000:5000 -v <path_of_FastProtein_git>:/FastProtein bioinfoufsc/fastprotei:latest
 ```
 **Access the Docker Container**
 ```bash
@@ -44,7 +47,8 @@ root@<containerid>:/FastProtein# mvn clean install
 *Note, there is a build rotine in pom.xml that copies the FastProtein.jar into directory ./bin/FastProtein.jar, this file is not versioned, so don´t forget to call: mvn clean install*
 
 
-**Web and Java module are independent, so you don`t need to restart Web module after updating Java Module
+**Web and Java module are independent, so you don`t need to restart Web module after updating Java Module**
+
 Open [link http://127.0.0.1:5000](http://127.0.0.1:5000)
 
 This command will stop the execution and start debug mode (which will restart sessions and update the sources).
