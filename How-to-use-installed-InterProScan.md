@@ -3,8 +3,14 @@
 ```bash
 aria2c --continue=true --max-connection-per-server=8 --min-split-size=2M -d /bioinformatic https://ftp.ebi.ac.uk/pub/software/unix/iprscan/
 5/5.69-101.0/interproscan-5.69-101.0-64-bit.tar.gz
+```
+```bash
 tar --use-compress-program=pigz -xvf /bioinformatic/interproscan-5.69-101.0-64-bit.tar.gz -C /bioinformatic
+```
+```bash
 cd /bioinformatic/interproscan-5.69-101.0
+```
+```bash
 python3 setup.py -f interproscan.properties
 ```
 
