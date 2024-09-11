@@ -24,5 +24,5 @@ docker run -d -it \
  -p 5000:5000 \
  -v /bioinformatic/interproscan-5.69-101.0:/bioinformatic/interproscan-5.69-101.0 \ 
  -e INTERPRO_HOME=/bioinformatic/interproscan-5.69-101.0 \
- bioinfoufsc/fastprotein:latest
+ bioinfoufsc/fastprotein:clean-latest
 ```
