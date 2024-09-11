@@ -7,20 +7,20 @@ To achieve this, you can do the following:
 git clone https://github.com/bioinformatics-ufsc/FastProtein.git
  ```
 
-**For Use WITH InterProScan Version (50GB)**
- ```bash
-docker pull bioinfoufsc/fastprotein-interpro:latest
- ```
-
-**For Use WITHOUT InterProScan (2.5GB)**
+**For Use WITH InterProScan Version (20GB compressed)**
  ```bash
 docker pull bioinfoufsc/fastprotein:latest
+ ```
+
+**For Use WITHOUT InterProScan (1.6GB compressed)**
+ ```bash
+docker pull bioinfoufsc/fastprotein:clean-latest
  ```
 
 ## For web module
 *If you want to modify only the web module:*
 ```bash
-docker run -d -it --name FastProtein -p 5000:5000 -v <path_of_FastProtein_git>/web:/FastProtein/web bioinfoufsc/fastprotei:latest
+docker run -d -it --name FastProtein -p 5000:5000 -v <path_of_FastProtein_git>/web:/FastProtein/web bioinfoufsc/fastprotein:latest
 ```
 **Access the Docker Container**
 ```bash
@@ -34,7 +34,7 @@ root@<containerid>:/FastProtein# ./web/debug.sh
 ## For both java and web modules
 *Note you don´t mount volume in /FastProtein/web*
 ```bash
-docker run -d -it --name FastProtein -p 5000:5000 -v <path_of_FastProtein_git>:/FastProtein bioinfoufsc/fastprotei:latest
+docker run -d -it --name FastProtein -p 5000:5000 -v <path_of_FastProtein_git>:/FastProtein bioinfoufsc/fastprotein:latest
 ```
 **Access the Docker Container**
 ```bash
